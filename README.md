@@ -12,14 +12,14 @@ against at least two independent sources each:
 1. **Lead — Strongest El Niño on record, UN warns.** The World
    Meteorological Organization (3 Dec) says the current El Niño is the
    strongest since modern records began in 1950; sea temperatures are
-   forecast +3.7°C above normal for Dec–Feb, peaking Dec–Jan, and November
+   forecast +3.7°C above normal in December, peaking Dec–Jan, and November
    was the first month ever more than 2°C above pre-industrial levels.
    Sources: UN (media.un.org), Reuters, Le Monde, USA Today, BBC.
 2. **Nvidia chief grilled by Senate over China spy affair.** Jensen Huang
    was pressed by the Senate Banking Committee (hearing 3 Dec) over an
    alleged Chinese spy affair and whether Nvidia chips reached China;
    senators will subpoena Commerce Secretary Lutnick if he skips the
-   17 December hearing; Nvidia shares fell 1.3%.
+   17 December hearing; Nvidia shares fell 0.8%.
    Sources: Reuters, BBC, CNN.
 3. **Russian strikes kill at least 25 across Ukraine.** Drone and missile
    attacks on 2 Dec killed at least 25 people (toll later 30) and damaged
@@ -30,7 +30,7 @@ against at least two independent sources each:
    House voted 419–4; the White House says it is "reviewing" the bill and
    will not commit to signing it. Sources: Reuters, CNN.
 5. **Magnitude 5.5 quake hits central Turkey.** Çorum province, 3 Dec,
-   15:01 local time; felt in Ankara; no casualties or damage reported.
+   15:01 local time; felt in Ankara; no casualties reported.
    Sources: Reuters, Xinhua.
 
 In brief: Nobel Peace Prize chair Jørgen Watne Frydnes ousted — a first in

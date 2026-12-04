@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>World News — Friday 4 December 2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body {
+    font-family: Georgia, 'Liberation Serif', 'DejaVu Serif', 'Times New Roman', serif;
+    background: #f8f3e6;
+    color: #141414;
+    padding: 18px 34px 10px;
+  }
+  .frame { border: 2px solid #141414; height: 100%; padding: 10px 26px 8px; }
+
+  /* Issue line above the masthead */
+  .issueline {
+    display: flex; align-items: center; gap: 14px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #444;
+  }
+  .issueline::before, .issueline::after {
+    content: ""; flex: 1; border-top: 1px solid #141414;
+  }
+
+  h1.masthead {
+    text-align: center;
+    font-size: 88px; line-height: 1.0; font-weight: 900; letter-spacing: 1px;
+    padding: 2px 0 4px;
+  }
+  .dateline {
+    background: #141414; color: #f8f3e6;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 800; font-size: 32px; letter-spacing: 3px;
+    padding: 8px 16px 7px;
+  }
+  .dateline .side { font-size: 15px; letter-spacing: 2px; font-weight: 700; }
+  .strapline {
+    text-align: center; font-style: italic; font-size: 19px; color: #333;
+    padding: 7px 0 8px; border-bottom: 3px solid #141414; margin-bottom: 10px;
+  }
+
+  .kicker {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 800; font-size: 17px; letter-spacing: 3px;
+    color: #a31226; text-transform: uppercase;
+  }
+
+  /* Lead: text left, numbers panel right */
+  .lead { display: flex; gap: 22px; padding-bottom: 12px; border-bottom: 1px solid #141414; }
+  .lead-text { flex: 1 1 600px; }
+  .lead-text h2 { font-size: 42px; line-height: 1.04; font-weight: 900; margin: 5px 0 8px; }
+  .lead-text p { font-size: 18.5px; line-height: 1.26; }
+  .lead-text p b { font-weight: 700; }
+  .numbers {
+    flex: 0 0 252px; border: 2px solid #141414; padding: 10px 14px 8px;
+    background: #fffdf6;
+  }
+  .numbers h5 {
+    font-family: Arial, Helvetica, sans-serif; font-size: 15px; letter-spacing: 3px;
+    font-weight: 800; border-bottom: 1px solid #141414; padding-bottom: 5px; margin-bottom: 8px;
+  }
+  .numbers .stat { margin-bottom: 7px; }
+  .numbers .stat b {
+    display: block; font-size: 28px; line-height: 1.05; color: #a31226;
+    font-family: Arial, Helvetica, sans-serif; font-weight: 800;
+  }
+  .numbers .stat span { font-size: 15px; line-height: 1.2; display: block; }
+
+  /* Secondary stories: numbered 2x2 */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 4px; }
+  .story { padding: 8px 18px 8px 0; border-bottom: 1px solid #999; }
+  .story:nth-child(odd) { border-right: 1px solid #999; padding-right: 20px; }
+  .story:nth-child(even) { padding-left: 20px; }
+  .story .num {
+    font-family: Arial, Helvetica, sans-serif; font-weight: 800; font-size: 15px;
+    letter-spacing: 2px; color: #a31226;
+  }
+  .story h3 { font-size: 23px; line-height: 1.08; font-weight: 900; margin: 3px 0 5px; }
+  .story p { font-size: 16px; line-height: 1.22; color: #222; }
+
+  /* In brief */
+  .brief { margin-top: 8px; }
+  .brief-head {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+  }
+  .brief-head h4 {
+    font-family: Arial, Helvetica, sans-serif; font-size: 18px; letter-spacing: 4px;
+    font-weight: 800; color: #a31226; white-space: nowrap;
+  }
+  .brief-head::after { content: ""; flex: 1; border-top: 2px solid #a31226; }
+  .briefcols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+  .briefcols p { font-size: 15px; line-height: 1.2; }
+  .footer {
+    margin-top: 6px; padding-top: 6px;
+    border-top: 1px solid #141414;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px; letter-spacing: 1px; color: #444; text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="issueline"><span>Friday edition</span><span>One day, one page</span><span>No. 2</span></div>
+    <h1 class="masthead">WORLD NEWS</h1>
+    <div class="dateline"><span class="side">EST. 2026</span><span>FRIDAY 4 DECEMBER 2026</span><span class="side">FREE</span></div>
+    <div class="strapline">The day&rsquo;s most consequential stories &mdash; from Geneva to Washington</div>
+
+    <div class="lead">
+      <div class="lead-text">
+        <div class="kicker">Lead story &middot; Climate &middot; United Nations</div>
+        <h2>STRONGEST EL NI&Ntilde;O ON RECORD, UN WARNS</h2>
+        <p><b>The World Meteorological Organization says the current El Ni&ntilde;o is the strongest since records began in 1950</b> &mdash; peaking this December and January, and almost certain to persist into March 2027. November was the first month ever more than 2&deg;C above pre-industrial levels.</p>
+      </div>
+      <div class="numbers">
+        <h5>THE NUMBERS</h5>
+        <div class="stat"><b>+3.7&deg;C</b><span>Sea temperatures forecast above normal in December</span></div>
+        <div class="stat"><b>&gt;2&deg;C</b><span>November: first month ever past 2&deg;C above pre-industrial</span></div>
+        <div class="stat"><b>1950</b><span>Modern records began &mdash; this El Ni&ntilde;o tops them all</span></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="story">
+        <span class="num">02 &middot; WASHINGTON &middot; TECHNOLOGY</span>
+        <h3>NVIDIA CHIEF GRILLED OVER ALLEGED CHINA SPY AFFAIR</h3>
+        <p>Jensen Huang is pressed by senators over an alleged Chinese spy affair and whether Nvidia chips reached China. Senators will subpoena Commerce Secretary Lutnick if he skips the 17 December hearing; Nvidia shares fell 0.8%.</p>
+      </div>
+      <div class="story">
+        <span class="num">03 &middot; KYIV &middot; WAR IN UKRAINE</span>
+        <h3>RUSSIAN STRIKES KILL AT LEAST 25 IN UKRAINE</h3>
+        <p>Drone and missile attacks on 2 December killed at least 25 people &mdash; the toll later rose to 30 &mdash; and damaged the German embassy and National Opera in Kyiv. Germany summoned the Russian envoy on 3 December.</p>
+      </div>
+      <div class="story">
+        <span class="num">04 &middot; WASHINGTON &middot; EPSTEIN FILES</span>
+        <h3>SENATE SENDS EPSTEIN FILES BILL TO TRUMP</h3>
+        <p>The Senate unanimously passed the Epstein Files Transparency Act II on 2 December, a day after the House voted 419&ndash;4. The White House says it is &ldquo;reviewing&rdquo; the bill and will not commit to signing it.</p>
+      </div>
+      <div class="story">
+        <span class="num">05 &middot; ANKARA &middot; EARTHQUAKE</span>
+        <h3>MAGNITUDE 5.5 QUAKE HITS CENTRAL TURKEY</h3>
+        <p>A magnitude 5.5 earthquake struck &Ccedil;orum province on 3 December at 15:01 local time and was felt in Ankara. No casualties reported.</p>
+      </div>
+    </div>
+
+    <div class="brief">
+      <div class="brief-head"><h4>IN BRIEF</h4></div>
+      <div class="briefcols">
+        <p><b>Nobel Peace Prize chair ousted.</b> Norway&rsquo;s Labour Party denied J&oslash;rgen Watne Frydnes a second term &mdash; a first in 125 years. Trump calls the prize &ldquo;politically controlled&rdquo;.</p>
+        <p><b>India passes women&rsquo;s quota bills.</b> The Rajya Sabha voted 177&ndash;65 for 33% of seats reserved for women; the Lok Sabha ceiling rises to 850 seats.</p>
+        <p><b>Crypto market falls below $2 trillion.</b> Bitcoin dropped about 14% as the crypto market slid under $2 trillion on 3 December.</p>
+      </div>
+    </div>
+
+    <div class="footer">SOURCES: REUTERS &middot; BBC &middot; CNN &middot; UN / WMO &middot; AFP &middot; THE HINDU BUSINESSLINE &nbsp;|&nbsp; COMPILED 4 DECEMBER 2026</div>
+  </div>
+</body>
+</html>
