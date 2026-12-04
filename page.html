@@ -10,9 +10,9 @@
     font-family: Georgia, 'Liberation Serif', 'DejaVu Serif', 'Times New Roman', serif;
     background: #f8f3e6;
     color: #141414;
-    padding: 18px 34px 10px;
+    padding: 14px 34px 8px;
   }
-  .frame { border: 2px solid #141414; height: 100%; padding: 10px 26px 8px; }
+  .frame { border: 2px solid #141414; height: 100%; padding: 8px 26px 6px; }
 
   /* Issue line above the masthead */
   .issueline {
@@ -26,20 +26,20 @@
 
   h1.masthead {
     text-align: center;
-    font-size: 88px; line-height: 1.0; font-weight: 900; letter-spacing: 1px;
+    font-size: 84px; line-height: 1.0; font-weight: 900; letter-spacing: 1px;
     padding: 2px 0 4px;
   }
   .dateline {
     background: #141414; color: #f8f3e6;
     display: flex; justify-content: space-between; align-items: center;
     font-family: Arial, Helvetica, sans-serif;
-    font-weight: 800; font-size: 32px; letter-spacing: 3px;
-    padding: 8px 16px 7px;
+    font-weight: 800; font-size: 31px; letter-spacing: 3px;
+    padding: 7px 16px 6px;
   }
   .dateline .side { font-size: 15px; letter-spacing: 2px; font-weight: 700; }
   .strapline {
     text-align: center; font-style: italic; font-size: 19px; color: #333;
-    padding: 7px 0 8px; border-bottom: 3px solid #141414; margin-bottom: 10px;
+    padding: 6px 0 7px; border-bottom: 3px solid #141414; margin-bottom: 9px;
   }
 
   .kicker {
@@ -49,42 +49,59 @@
   }
 
   /* Lead: text left, numbers panel right */
-  .lead { display: flex; gap: 22px; padding-bottom: 12px; border-bottom: 1px solid #141414; }
+  .lead { display: flex; gap: 22px; padding-bottom: 7px; border-bottom: 1px solid #141414; }
   .lead-text { flex: 1 1 600px; }
-  .lead-text h2 { font-size: 42px; line-height: 1.04; font-weight: 900; margin: 5px 0 8px; }
-  .lead-text p { font-size: 18.5px; line-height: 1.26; }
+  .lead-text h2 { font-size: 40px; line-height: 1.04; font-weight: 900; margin: 5px 0 7px; }
+  .lead-text p { font-size: 18.5px; line-height: 1.24; }
   .lead-text p b { font-weight: 700; }
   .numbers {
-    flex: 0 0 252px; border: 2px solid #141414; padding: 10px 14px 8px;
+    flex: 0 0 252px; border: 2px solid #141414; padding: 8px 14px 7px;
     background: #fffdf6;
   }
   .numbers h5 {
     font-family: Arial, Helvetica, sans-serif; font-size: 15px; letter-spacing: 3px;
-    font-weight: 800; border-bottom: 1px solid #141414; padding-bottom: 5px; margin-bottom: 8px;
+    font-weight: 800; border-bottom: 1px solid #141414; padding-bottom: 4px; margin-bottom: 6px;
   }
-  .numbers .stat { margin-bottom: 7px; }
+  .numbers .stat { margin-bottom: 6px; }
   .numbers .stat b {
-    display: block; font-size: 28px; line-height: 1.05; color: #a31226;
+    display: block; font-size: 27px; line-height: 1.05; color: #a31226;
     font-family: Arial, Helvetica, sans-serif; font-weight: 800;
   }
   .numbers .stat span { font-size: 15px; line-height: 1.2; display: block; }
 
   /* Secondary stories: numbered 2x2 */
-  .grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 4px; }
-  .story { padding: 8px 18px 8px 0; border-bottom: 1px solid #999; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2px; }
+  .story { padding: 5px 18px 6px 0; border-bottom: 1px solid #999; }
   .story:nth-child(odd) { border-right: 1px solid #999; padding-right: 20px; }
   .story:nth-child(even) { padding-left: 20px; }
   .story .num {
     font-family: Arial, Helvetica, sans-serif; font-weight: 800; font-size: 15px;
     letter-spacing: 2px; color: #a31226;
   }
-  .story h3 { font-size: 23px; line-height: 1.08; font-weight: 900; margin: 3px 0 5px; }
-  .story p { font-size: 16px; line-height: 1.22; color: #222; }
+  .story h3 { font-size: 22px; line-height: 1.08; font-weight: 900; margin: 3px 0 4px; }
+  .story p { font-size: 16px; line-height: 1.2; color: #222; }
+
+  /* Kyiv timeline strip: one visual element, CSS only */
+  .timeline {
+    display: flex; align-items: baseline; gap: 13px;
+    border-top: 2px solid #141414; border-bottom: 1px solid #141414;
+    padding: 5px 2px; margin-top: 6px;
+    font-family: Arial, Helvetica, sans-serif; font-size: 14px;
+  }
+  .timeline .tl-kicker {
+    font-weight: 800; letter-spacing: 1px; color: #a31226; white-space: nowrap;
+  }
+  .timeline .tl-item { white-space: nowrap; color: #222; }
+  .timeline .tl-item::before {
+    content: ""; display: inline-block; width: 8px; height: 8px;
+    background: #a31226; margin-right: 6px;
+  }
+  .timeline .tl-item b { font-weight: 800; color: #141414; }
 
   /* In brief */
-  .brief { margin-top: 8px; }
+  .brief { margin-top: 6px; }
   .brief-head {
-    display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px; margin-bottom: 5px;
   }
   .brief-head h4 {
     font-family: Arial, Helvetica, sans-serif; font-size: 18px; letter-spacing: 4px;
@@ -92,12 +109,12 @@
   }
   .brief-head::after { content: ""; flex: 1; border-top: 2px solid #a31226; }
   .briefcols { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
-  .briefcols p { font-size: 15px; line-height: 1.2; }
+  .briefcols p { font-size: 17px; line-height: 1.18; }
   .footer {
-    margin-top: 6px; padding-top: 6px;
+    margin-top: 4px; padding-top: 4px;
     border-top: 1px solid #141414;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 13px; letter-spacing: 1px; color: #444; text-align: center;
+    font-size: 12px; letter-spacing: 0.5px; color: #444; text-align: center;
   }
 </style>
 </head>
@@ -130,8 +147,8 @@
       </div>
       <div class="story">
         <span class="num">03 &middot; KYIV &middot; WAR IN UKRAINE</span>
-        <h3>RUSSIAN STRIKES KILL AT LEAST 25 IN UKRAINE</h3>
-        <p>Drone and missile attacks on 2 December killed at least 25 people &mdash; the toll later rose to 30 &mdash; and damaged the German embassy and National Opera in Kyiv. Germany summoned the Russian envoy on 3 December.</p>
+        <h3>RUSSIA HITS KYIV MALL ON THIRD DAY OF STRIKES</h3>
+        <p>A Russian strike hit the roof of the Oasis mall in Obolon on Thursday morning, killing four people there and a fifth elsewhere in Kyiv, and wounding 26 &mdash; the third straight day of daytime strikes on the capital.</p>
       </div>
       <div class="story">
         <span class="num">04 &middot; WASHINGTON &middot; EPSTEIN FILES</span>
@@ -139,22 +156,29 @@
         <p>The Senate unanimously passed the Epstein Files Transparency Act II on 2 December, a day after the House voted 419&ndash;4. The White House says it is &ldquo;reviewing&rdquo; the bill and will not commit to signing it.</p>
       </div>
       <div class="story">
-        <span class="num">05 &middot; ANKARA &middot; EARTHQUAKE</span>
-        <h3>MAGNITUDE 5.5 QUAKE HITS CENTRAL TURKEY</h3>
-        <p>A magnitude 5.5 earthquake struck &Ccedil;orum province on 3 December at 15:01 local time and was felt in Ankara. No casualties reported.</p>
+        <span class="num">05 &middot; BEIJING &middot; NORTH KOREA</span>
+        <h3>KIM ENDS FIRST STATE VISIT TO CHINA IN 40 YEARS</h3>
+        <p>Kim Jong Un crossed back into North Korea at dawn on Friday aboard his private train after talks with Xi Jinping in Beijing. KCNA said the trip advanced ties to a &ldquo;new higher stage&rdquo;.</p>
       </div>
+    </div>
+
+    <div class="timeline">
+      <span class="tl-kicker">KYIV &mdash; THREE DAYS OF STRIKES</span>
+      <span class="tl-item"><b>TUE 1 DEC</b> Bridge span hit</span>
+      <span class="tl-item"><b>WED 2 DEC</b> Embassy &amp; opera hit</span>
+      <span class="tl-item"><b>THU 3 DEC</b> Oasis mall hit</span>
     </div>
 
     <div class="brief">
       <div class="brief-head"><h4>IN BRIEF</h4></div>
       <div class="briefcols">
-        <p><b>Nobel Peace Prize chair ousted.</b> Norway&rsquo;s Labour Party denied J&oslash;rgen Watne Frydnes a second term &mdash; a first in 125 years. Trump calls the prize &ldquo;politically controlled&rdquo;.</p>
+        <p><b>Nobel chair ousted.</b> Norway&rsquo;s Labour Party denied J&oslash;rgen Watne Frydnes a second term &mdash; a first in 125 years. Trump calls it &ldquo;politically controlled&rdquo;.</p>
         <p><b>India passes women&rsquo;s quota bills.</b> The Rajya Sabha voted 177&ndash;65 for 33% of seats reserved for women; the Lok Sabha ceiling rises to 850 seats.</p>
-        <p><b>Crypto market falls below $2 trillion.</b> Bitcoin dropped about 14% as the crypto market slid under $2 trillion on 3 December.</p>
+        <p><b>US jobs stall in November.</b> Employers shed 6,000 jobs &mdash; far below the 90,000 expected &mdash; and unemployment dipped to 4.0%, the Labor Department said on Friday.</p>
       </div>
     </div>
 
-    <div class="footer">SOURCES: REUTERS &middot; BBC &middot; CNN &middot; UN / WMO &middot; AFP &middot; THE HINDU BUSINESSLINE &nbsp;|&nbsp; COMPILED 4 DECEMBER 2026</div>
+    <div class="footer">SOURCES: REUTERS &middot; BBC &middot; CNN &middot; UN / WMO &middot; AFP &middot; KCNA &middot; BLS &middot; THE HINDU BUSINESSLINE &nbsp;|&nbsp; COMPILED 4 DECEMBER 2026</div>
   </div>
 </body>
 </html>

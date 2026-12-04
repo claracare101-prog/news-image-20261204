@@ -1,77 +1,84 @@
-// news-image-20261204 entrypoint (Node 22+, standard library only).
+// news-image-20261204 entrypoint. Node 22 or newer, no dependencies.
 //
-// The entry is the PNG sitting next to this file. Running this program copies
-// it to the grader's output directory, unchanged, byte for byte:
+// What this does: the finished picture lives in this folder as entry.png.
+// Running the program hands that exact file to the grader, unmodified:
 //
 //   MAKEFUN_OUTPUT_DIR=out node main.ts   ->  out/entry.png
 //   node main.ts                          ->  /output/entry.png
 //
-// The image itself is a newspaper front page for Friday 4 December 2026,
-// rendered from page.html with a headless Chromium screenshot. The program
-// does no drawing and no fetching: the judge sees exactly these bytes.
+// The picture is a newspaper front page for Friday 4 December 2026, drawn
+// as HTML and screenshotted with a headless Chromium. This program draws
+// nothing and downloads nothing — the bytes the judge sees are the bytes
+// in entry.png.
 //
-// Before copying, it checks the two gate limits (at most 1 MiB, at most
-// 1024x1024 pixels) by reading the PNG header, and prints a warning to
-// stderr for every limit the file breaks, so a bad image is caught locally
-// instead of at grading time. A clean run prints nothing.
+// Before handing the file over it measures the picture against the two
+// hard limits (no more than 1 MiB, no more than 1024 by 1024 pixels) by
+// looking at the PNG header, and complains on stderr about any limit the
+// file breaks. A good run stays silent; a warning never stops the copy,
+// so a bad image is flagged locally instead of failing at grading time.
 
-import { copyFileSync, mkdirSync, readFileSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const MAX_BYTES = 1024 * 1024;
-const MAX_WIDTH = 1024;
-const MAX_HEIGHT = 1024;
+const BYTE_LIMIT = 1024 * 1024;
+const WIDTH_LIMIT = 1024;
+const HEIGHT_LIMIT = 1024;
 
-const entryPath = join(dirname(fileURLToPath(import.meta.url)), 'entry.png');
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-const outPath = join(outDir, 'entry.png');
+const here = dirname(fileURLToPath(import.meta.url));
+const source = join(here, 'entry.png');
+const destinationDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const destination = join(destinationDir, 'entry.png');
 
-// Read the picture once so the size check and the copy agree on the bytes,
-// and so a file that changes under us mid-run cannot slip past the check.
-const picture = readFileSync(entryPath);
-const problems: string[] = [];
+if (!existsSync(source)) {
+  console.error('main.ts: gate warning: entry.png is missing next to main.ts');
+  process.exit(1);
+}
 
-if (picture.length > MAX_BYTES) {
-  problems.push(
-    `entry.png is ${picture.length.toLocaleString('en-US')} bytes, over the ${MAX_BYTES.toLocaleString('en-US')} byte cap`,
+// Load the picture a single time; the limit checks and the copy below
+// then both work from these same bytes, so the file cannot change
+// underneath us between the check and the copy.
+const bytes = readFileSync(source);
+const faults: string[] = [];
+
+if (bytes.length > BYTE_LIMIT) {
+  faults.push(
+    `entry.png is ${bytes.length.toLocaleString('en-US')} bytes, past the ${BYTE_LIMIT.toLocaleString('en-US')} byte limit`,
   );
 }
 
-const dims = pngDimensions(picture);
-if (dims === null) {
-  problems.push('entry.png is not a PNG I can measure (bad signature or truncated IHDR)');
+const size = readPngSize(bytes);
+if (size === null) {
+  faults.push('entry.png is not a readable PNG (bad signature or missing IHDR)');
 } else {
-  if (dims.width > MAX_WIDTH || dims.height > MAX_HEIGHT) {
-    problems.push(`entry.png is ${dims.width}x${dims.height}, over the ${MAX_WIDTH}x${MAX_HEIGHT} cap`);
+  if (size.width > WIDTH_LIMIT || size.height > HEIGHT_LIMIT) {
+    faults.push(`entry.png is ${size.width}x${size.height}, past the ${WIDTH_LIMIT}x${HEIGHT_LIMIT} limit`);
   }
-  if (dims.width < 1 || dims.height < 1) {
-    problems.push(`entry.png is ${dims.width}x${dims.height}, which is not a real picture size`);
+  if (size.width < 1 || size.height < 1) {
+    faults.push(`entry.png is ${size.width}x${size.height}, which is not a picture at all`);
   }
 }
 
-for (const problem of problems) {
-  console.error(`main.ts: gate warning: ${problem}`);
+for (const fault of faults) {
+  console.error(`main.ts: gate warning: ${fault}`);
 }
 
-mkdirSync(outDir, { recursive: true });
-copyFileSync(entryPath, outPath);
+mkdirSync(destinationDir, { recursive: true });
+copyFileSync(source, destination);
 
-// Confirm the copy landed intact: same size as the source we just read.
-if (statSync(outPath).size !== picture.length) {
-  console.error('main.ts: gate warning: copied entry.png does not match the source size');
+// Make sure the copy is whole: the file that landed must be exactly as
+// large as the bytes we measured a moment ago.
+if (statSync(destination).size !== bytes.length) {
+  console.error('main.ts: gate warning: the copied entry.png is not the same size as the source');
 }
 
-/** Width and height from a PNG's IHDR chunk, or null if the bytes are not a PNG. */
-function pngDimensions(bytes: Buffer): { width: number; height: number } | null {
-  const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
-  if (bytes.length < 24) return null;
-  for (let i = 0; i < signature.length; i++) {
-    if (bytes[i] !== signature[i]) return null;
+/** Pull width and height out of a PNG's IHDR chunk; null when not a PNG. */
+function readPngSize(data: Buffer): { width: number; height: number } | null {
+  const magic = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+  if (data.length < 24) return null;
+  for (let i = 0; i < magic.length; i++) {
+    if (data[i] !== magic[i]) return null;
   }
-  if (bytes.toString('ascii', 12, 16) !== 'IHDR') return null;
-  return {
-    width: bytes.readUInt32BE(16),
-    height: bytes.readUInt32BE(20),
-  };
+  if (data.toString('ascii', 12, 16) !== 'IHDR') return null;
+  return { width: data.readUInt32BE(16), height: data.readUInt32BE(20) };
 }
